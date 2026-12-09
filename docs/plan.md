@@ -46,9 +46,10 @@ was seen, on all periods including the test periods:
   run of *d-1* (available around 06:00-07:00 Paris), for the hours of day *d*; the calendar
   (weekday, public holidays, school holidays, clock changes). Nothing published after 10:00
   on *d-1*.
-- **Weather inputs:** temperature, cloud cover, solar radiation and wind speed at 10 large
-  French cities, combined with fixed population weights (INSEE). The city list and weights
-  are set in `config/` before the validation year is used and are not changed afterwards.
+- **Weather inputs:** temperature, cloud cover, solar radiation and wind speed at one large
+  city per mainland region (12 cities), combined with fixed weights equal to each region's
+  INSEE population (`config/cities.json`). The city list and weights are not changed after
+  the validation year is used.
 
 ## 4. Periods
 

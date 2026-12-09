@@ -1,0 +1,6 @@
+numpy
+pandas>=2.2
+pyarrow
+lightgbm>=4.5
+scikit-learn
+scipy

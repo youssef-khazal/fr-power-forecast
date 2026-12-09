@@ -1,0 +1,71 @@
+{
+  "tag": "v2_lr08",
+  "ratio_target": true,
+  "params": {
+    "learning_rate": 0.08
+  },
+  "max_rounds": 6000,
+  "validation_days": 365,
+  "rounds_B1": 623,
+  "rounds_M": 6000,
+  "M_top_features": {
+    "lag7": 0.201,
+    "morning_trend": 0.08,
+    "last_known": 0.057,
+    "temp_mean_d2": 0.054,
+    "lag2": 0.054,
+    "slot": 0.051,
+    "temp_max_d": 0.044,
+    "doy_sin": 0.042,
+    "lag2_daymean": 0.038,
+    "lag7_daymean": 0.037
+  },
+  "scores": {
+    "B0": {
+      "days": 365,
+      "mape": 6.353,
+      "mae_mw": 3378.7,
+      "bias_mw": 9.9,
+      "peak_abs_err_mw": 3482.6
+    },
+    "B1": {
+      "days": 365,
+      "mape": 3.114,
+      "mae_mw": 1663.2,
+      "bias_mw": -32.4,
+      "peak_abs_err_mw": 1762.5
+    },
+    "M_forecast_weather": {
+      "days": 365,
+      "mape": 1.855,
+      "mae_mw": 968.8,
+      "bias_mw": -23.6,
+      "peak_abs_err_mw": 1060.5
+    },
+    "M_observed_weather": {
+      "days": 365,
+      "mape": 1.787,
+      "mae_mw": 928.6,
+      "bias_mw": -29.5,
+      "peak_abs_err_mw": 998.8
+    },
+    "RTE_vs_consolidated": {
+      "days": 365,
+      "mape": 2.634,
+      "mae_mw": 1309.1,
+      "bias_mw": -980.2,
+      "peak_abs_err_mw": 1309.6
+    }
+  },
+  "M_forecast_mape_by_group": {
+    "winter": 2.181,
+    "summer": 1.554,
+    "holiday_or_bridge": 2.334,
+    "ordinary_weekday": 1.743
+  },
+  "leak_mape_points": 0.069,
+  "leak_ci95": [
+    0.024,
+    0.113
+  ]
+}

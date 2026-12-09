@@ -1,0 +1,18 @@
+{
+  "description": "One large city per mainland region (Corsica excluded, as in RTE's national perimeter). Weight = the region's population municipale, INSEE populations de reference 2023 (in force on 1 January 2026), https://www.insee.fr/fr/statistiques/8680653. Fixed on 9 Dec 2026, before any weather data was used.",
+  "cities": [
+    {"city": "Paris", "region": "Ile-de-France", "lat": 48.8566, "lon": 2.3522, "population": 12463067},
+    {"city": "Lyon", "region": "Auvergne-Rhone-Alpes", "lat": 45.7640, "lon": 4.8357, "population": 8205557},
+    {"city": "Bordeaux", "region": "Nouvelle-Aquitaine", "lat": 44.8378, "lon": -0.5792, "population": 6150451},
+    {"city": "Toulouse", "region": "Occitanie", "lat": 43.6047, "lon": 1.4442, "population": 6124653},
+    {"city": "Lille", "region": "Hauts-de-France", "lat": 50.6292, "lon": 3.0573, "population": 5992194},
+    {"city": "Strasbourg", "region": "Grand Est", "lat": 48.5734, "lon": 7.7521, "population": 5563378},
+    {"city": "Marseille", "region": "Provence-Alpes-Cote d'Azur", "lat": 43.2965, "lon": 5.3698, "population": 5218960},
+    {"city": "Nantes", "region": "Pays de la Loire", "lat": 47.2184, "lon": -1.5536, "population": 3907156},
+    {"city": "Rennes", "region": "Bretagne", "lat": 48.1173, "lon": -1.6778, "population": 3449370},
+    {"city": "Rouen", "region": "Normandie", "lat": 49.4432, "lon": 1.0999, "population": 3345842},
+    {"city": "Dijon", "region": "Bourgogne-Franche-Comte", "lat": 47.3220, "lon": 5.0415, "population": 2802670},
+    {"city": "Orleans", "region": "Centre-Val de Loire", "lat": 47.9030, "lon": 1.9093, "population": 2587031}
+  ],
+  "variables": ["temperature_2m", "cloud_cover", "shortwave_radiation", "wind_speed_10m"]
+}
