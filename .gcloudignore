@@ -1,0 +1,10 @@
+# Files not sent to Cloud Build (the model goes to the bucket, not into the image)
+models/
+deploy/
+data/
+results/
+docs/
+mlflow.db
+mlartifacts/
+__pycache__/
+*.pyc

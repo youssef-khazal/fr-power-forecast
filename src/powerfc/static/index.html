@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>French electricity demand: a day-ahead forecast scored live</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6476; --line:#e3e6ec; --ours:#1f6feb; --rte:#c2410c; --real:#1d2433; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fafbfc; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 1.6rem; margin: 0 0 6px; }
+  h2 { font-size: 1.1rem; margin: 34px 0 8px; }
+  p { line-height: 1.55; color: var(--muted); margin: 6px 0; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin-top:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .card .v { font-size:1.5rem; font-weight:650; }
+  .card .k { font-size:.85rem; color:var(--muted); }
+  .chart { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; height:340px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:.92rem; }
+  th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  th { background:#f3f5f8; font-weight:600; }
+  .note { font-size:.85rem; }
+  footer { margin-top:40px; font-size:.8rem; color:var(--muted); line-height:1.5; }
+  a { color: var(--ours); }
+</style>
+</head>
+<body>
+<main>
+  <h1>French electricity demand: a day-ahead forecast, scored live</h1>
+  <p>Every morning at 10:00 (Paris time) a small model forecasts tomorrow's electricity consumption of
+     mainland France, half-hour by half-hour. The forecast is stored before the day happens and cannot be
+     changed. The next day it is scored against what France actually consumed, next to the official
+     day-ahead forecast of RTE, the French grid operator.</p>
+
+  <div class="cards">
+    <div class="card"><div class="k">Days scored</div><div class="v" id="days">–</div></div>
+    <div class="card"><div class="k">Average error, this model</div><div class="v" id="ours">–</div></div>
+    <div class="card"><div class="k">Average error, RTE's forecast</div><div class="v" id="rte">–</div></div>
+  </div>
+  <p class="note">Average error = mean absolute percentage error over the half-hours of each day, averaged over days.</p>
+
+  <h2>Tomorrow: <span id="tomorrow-day"></span></h2>
+  <div class="chart"><canvas id="tomorrow"></canvas></div>
+  <p class="note" id="tomorrow-note"></p>
+
+  <h2>Last scored day: <span id="last-day"></span></h2>
+  <div class="chart"><canvas id="last"></canvas></div>
+
+  <h2>Every scored day</h2>
+  <table>
+    <thead><tr><th>Day</th><th>This model</th><th>RTE (final)</th><th>RTE (at our issue time)</th><th>Weather run</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <footer>
+    Data: RTE éCO2mix via ODRÉ (Licence Ouverte 2.0); weather forecasts and reanalysis: Open-Meteo
+    (ECMWF IFS, ERA5; CC BY 4.0). Independent project, not affiliated with RTE.
+    Code and full evaluation: <a id="repo" href="#">GitHub</a>. JSON: <a href="/api/summary">/api/summary</a>.
+  </footer>
+</main>
+<script>
+const fmtTime = iso => new Date(iso).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit", timeZone:"Europe/Paris"});
+const pct = v => v == null ? "–" : v.toFixed(2) + " %";
+function lineChart(id, labels, sets) {
+  new Chart(document.getElementById(id), {
+    type: "line",
+    data: { labels, datasets: sets.map(s => ({ label: s.label, data: s.data, borderColor: s.color,
+             backgroundColor: s.color, borderWidth: 2, pointRadius: 0, tension: .25 })) },
+    options: { maintainAspectRatio:false, interaction:{mode:"index", intersect:false},
+      scales: { y: { title:{display:true, text:"MW"} } },
+      plugins: { legend:{position:"bottom"} } }
+  });
+}
+fetch("/api/summary").then(r => r.json()).then(s => {
+  document.getElementById("days").textContent = s.days_scored;
+  document.getElementById("ours").textContent = pct(s.mean_mape_model);
+  document.getElementById("rte").textContent = pct(s.mean_mape_rte);
+  const f = s.latest_forecast;
+  if (f) {
+    document.getElementById("tomorrow-day").textContent = f.day;
+    lineChart("tomorrow", f.half_hours.map(h => fmtTime(h.time_utc)), [
+      {label:"This model", data:f.half_hours.map(h => h.forecast_mw), color:"#1f6feb"},
+      {label:"RTE (as published at our issue time)", data:f.half_hours.map(h => h.rte_j1_at_issue_mw), color:"#c2410c"}]);
+    document.getElementById("tomorrow-note").textContent =
+      "Issued " + new Date(f.issued_at_utc).toLocaleString("fr-FR", {timeZone:"Europe/Paris"}) +
+      " (Paris), weather run " + f.weather_run + ".";
+  }
+  const l = s.last_scored;
+  if (l) {
+    document.getElementById("last-day").textContent = l.day;
+    lineChart("last", l.times_utc.map(fmtTime), [
+      {label:"Actual consumption", data:l.actual_mw, color:"#1d2433"},
+      {label:"This model", data:l.forecast_mw, color:"#1f6feb"},
+      {label:"RTE (final)", data:l.rte_final_mw, color:"#c2410c"}]);
+  }
+  document.getElementById("rows").innerHTML = s.scores.slice().reverse().map(r =>
+    `<tr><td>${r.day}</td><td>${pct(r.model)}</td><td>${pct(r.rte_final)}</td><td>${pct(r.rte_at_issue)}</td><td>${r.weather_run}</td></tr>`).join("");
+});
+</script>
+</body>
+</html>

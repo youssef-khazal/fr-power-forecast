@@ -5,6 +5,7 @@ Everything is kept in UTC internally; "day d" means a calendar day in Europe/Par
 from __future__ import annotations
 
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -12,7 +13,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-RAW = ROOT / "data" / "raw"
+# POWERFC_DATA lets the cloud job use a temporary folder; locally it is <repo>/data
+RAW = Path(os.environ.get("POWERFC_DATA", ROOT / "data")) / "raw"
 TZ = "Europe/Paris"
 WEATHER_VARS = ["temperature_2m", "cloud_cover", "shortwave_radiation", "wind_speed_10m"]
 
