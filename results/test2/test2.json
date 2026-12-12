@@ -1,0 +1,31 @@
+{
+  "commit": "a7ea70e",
+  "first_day": "2026-09-09",
+  "last_day": "2026-12-11",
+  "days_scored": 94,
+  "days_skipped": [],
+  "model": {
+    "days": 94,
+    "mape": 1.906,
+    "mae_mw": 994.6,
+    "bias_mw": 13.9,
+    "peak_abs_err_mw": 1092.4
+  },
+  "rte_final": {
+    "days": 94,
+    "mape": 1.476,
+    "mae_mw": 757.1,
+    "bias_mw": 204.6,
+    "peak_abs_err_mw": 782.7
+  },
+  "P4": {
+    "ratio_model_to_rte": 1.2910814735608098,
+    "diff_points_ci95": [
+      0.15260166417803242,
+      0.7266728066617979
+    ],
+    "rte_better": true,
+    "held": true
+  },
+  "model_better_days": 37
+}

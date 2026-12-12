@@ -19,7 +19,8 @@ ENV PYTHONPATH=/app/src \
     PYTHONUNBUFFERED=1 \
     POWERFC_DATA=/tmp/powerfc
 
-RUN useradd --create-home runner
+# files copied from Windows may be readable by their owner only: let the runner user read them
+RUN chmod -R a+rX /app && useradd --create-home runner
 USER runner
 
 CMD ["sh", "-c", "uvicorn powerfc.app:app --host 0.0.0.0 --port ${PORT:-8080}"]
