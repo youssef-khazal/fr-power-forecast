@@ -31,8 +31,8 @@
 <main>
   <h1>French electricity demand: a day-ahead forecast, scored live</h1>
   <p>Every morning at 10:00 (Paris time) a small model forecasts tomorrow's electricity consumption of
-     mainland France, half-hour by half-hour. The forecast is stored before the day happens and cannot be
-     changed. The next day it is scored against what France actually consumed, next to the official
+     mainland France, half-hour by half-hour. The forecast is stored before the day happens, written once and
+     protected against overwriting. The next day it is scored against what France actually consumed, next to the official
      day-ahead forecast of RTE, the French grid operator.</p>
 
   <div class="cards">
@@ -51,14 +51,16 @@
 
   <h2>Every scored day</h2>
   <table>
-    <thead><tr><th>Day</th><th>This model</th><th>RTE (final)</th><th>RTE (at our issue time)</th><th>Weather run</th></tr></thead>
+    <thead><tr><th>Day</th><th>This model</th><th>RTE (final)</th><th>Weather run</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
 
   <footer>
-    Data: RTE éCO2mix via ODRÉ (Licence Ouverte 2.0); weather forecasts and reanalysis: Open-Meteo
-    (ECMWF IFS, ERA5; CC BY 4.0). Independent project, not affiliated with RTE.
-    Code and full evaluation: <a id="repo" href="#">GitHub</a>. JSON: <a href="/api/summary">/api/summary</a>.
+    Data: RTE éCO2mix via ODRÉ (Licence Ouverte 2.0). Weather data by
+    <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0): forecasts from ECMWF IFS (source: ECMWF);
+    reanalysis from ERA5, containing modified Copernicus Climate Change Service information.
+    Independent project, not affiliated with RTE. RTE's day-ahead forecast is shown as finally published.
+    Code and full evaluation: <a id="repo" href="https://github.com/youssef-khazal/fr-power-forecast">GitHub</a>. JSON: <a href="/api/summary">/api/summary</a>.
   </footer>
 </main>
 <script>
@@ -82,8 +84,7 @@ fetch("/api/summary").then(r => r.json()).then(s => {
   if (f) {
     document.getElementById("tomorrow-day").textContent = f.day;
     lineChart("tomorrow", f.half_hours.map(h => fmtTime(h.time_utc)), [
-      {label:"This model", data:f.half_hours.map(h => h.forecast_mw), color:"#1f6feb"},
-      {label:"RTE (as published at our issue time)", data:f.half_hours.map(h => h.rte_j1_at_issue_mw), color:"#c2410c"}]);
+      {label:"This model", data:f.half_hours.map(h => h.forecast_mw), color:"#1f6feb"}]);
     document.getElementById("tomorrow-note").textContent =
       "Issued " + new Date(f.issued_at_utc).toLocaleString("fr-FR", {timeZone:"Europe/Paris"}) +
       " (Paris), weather run " + f.weather_run + ".";
@@ -97,7 +98,7 @@ fetch("/api/summary").then(r => r.json()).then(s => {
       {label:"RTE (final)", data:l.rte_final_mw, color:"#c2410c"}]);
   }
   document.getElementById("rows").innerHTML = s.scores.slice().reverse().map(r =>
-    `<tr><td>${r.day}</td><td>${pct(r.model)}</td><td>${pct(r.rte_final)}</td><td>${pct(r.rte_at_issue)}</td><td>${r.weather_run}</td></tr>`).join("");
+    `<tr><td>${r.day}</td><td>${pct(r.model)}</td><td>${pct(r.rte_final)}</td><td>${r.weather_run}</td></tr>`).join("");
 });
 </script>
 </body>

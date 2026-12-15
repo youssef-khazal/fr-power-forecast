@@ -2,7 +2,7 @@
 # One-time setup of the Google Cloud side, run in Cloud Shell from the unzipped folder:
 #   bash deploy/setup.sh <PROJECT_ID>
 # Safe to run again: steps that already exist are skipped.
-# Everything stays in the free tier: region us-central1, one bucket, one small BigQuery dataset,
+# Sized for the free tiers: region us-central1, one bucket, one small BigQuery dataset,
 # one image repository (only the 2 newest images kept), one job, one service (max 1 instance),
 # one scheduler job.
 set -euo pipefail
@@ -26,7 +26,9 @@ gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregi
 step "2/9 storage bucket (US region, free tier)"
 gcloud storage buckets describe "gs://${BUCKET}" >/dev/null 2>&1 || \
   gcloud storage buckets create "gs://${BUCKET}" --location="$REGION" --uniform-bucket-level-access
-gcloud storage cp models/live_M_v1.txt "gs://${BUCKET}/models/live_M_v1.txt"
+# the live model is uploaded once and never replaced (train it first: python scripts/train_live.py)
+gcloud storage objects describe "gs://${BUCKET}/models/live_M_v1.txt" >/dev/null 2>&1 || \
+  gcloud storage cp data/models/live_M_v1.txt "gs://${BUCKET}/models/live_M_v1.txt"
 
 step "3/9 BigQuery dataset"
 bq --location=US show "${PROJECT}:${DATASET}" >/dev/null 2>&1 || bq --location=US mk -d "${PROJECT}:${DATASET}"

@@ -2,8 +2,8 @@
 
 Local mode (default): a folder (POWERFC_STORE, default <repo>/data/store).
 Cloud mode: a Google Cloud Storage bucket (POWERFC_BUCKET). Forecasts and scores are written once
-and never overwritten; in the cloud each such file also gets a temporary hold, so it cannot be changed
-or deleted unless the hold is first released (an action recorded in the project's audit log).
+and never overwritten; in the cloud each such file also gets a temporary hold against accidental change or deletion (the
+project owner could still release it).
 Optionally, rows are also loaded into BigQuery (POWERFC_BQ_DATASET) for querying.
 """
 from __future__ import annotations

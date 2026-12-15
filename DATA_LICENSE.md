@@ -8,11 +8,15 @@ the raw downloads are not included (they are fetched by the scripts in `scripts/
 - **RTE eCO2mix**, national consumption and RTE's day-ahead forecast, published by RTE (Réseau de transport
   d'électricité) through the ODRE open-data platform (https://odre.opendatasoft.com), datasets
   `eco2mix-national-cons-def` and `eco2mix-national-tr`. **Licence Ouverte / Open Licence 2.0** (Etalab).
-  Source: RTE, eCO2mix.
+  Source: RTE, eCO2mix (data downloaded from 9 to 15 December 2026; the live job downloads it daily).
 - **Open-Meteo** (https://open-meteo.com): ECMWF IFS forecasts (Single Runs API) and ERA5 reanalysis
-  (Historical Weather API; Copernicus Climate Change Service). **CC BY 4.0**. Weather data by Open-Meteo.com.
+  (Historical Weather API). **CC BY 4.0**. Weather data by [Open-Meteo.com](https://open-meteo.com/).
+  The project uses Open-Meteo's free API, which is for non-commercial use.
+  - ECMWF IFS forecasts: Source: ECMWF (CC BY 4.0).
+  - ERA5: Contains modified Copernicus Climate Change Service information (2026).
 - **French public holidays**, calendrier.api.gouv.fr (Etalab). **Licence Ouverte 2.0**.
 - Regional populations used as weights in `config/cities.json`: INSEE, populations de référence 2023.
+  **Licence Ouverte 2.0**.
 
 ## Files of this repository derived from them
 

@@ -1,11 +1,11 @@
-numpy
-pandas>=2.2
-pyarrow
-lightgbm>=4.5
-scikit-learn
-scipy
-matplotlib
-mlflow
-fastapi
-uvicorn
+# Versions used to produce the results (Python 3.10)
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==25.0.1
+lightgbm==4.7.0
+scipy==1.15.3
+matplotlib==3.10.9
+mlflow==3.18.1
+fastapi==0.162.5
+uvicorn==0.54.0
 pytest

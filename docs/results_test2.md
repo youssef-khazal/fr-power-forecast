@@ -16,10 +16,11 @@ RTE better by 0.43 points of daily MAPE (95% interval 0.15 to 0.73, week-block b
 the more accurate of the two on 37 of the 94 days.
 
 ## First reading
-- The model trained on consolidated figures is almost unbiased on the real-time series (+14 MW on
-  average): predicting relative to the past week's level absorbed the difference of about 1 GW between
-  the two measurements (plan section 2).
+- The model trained on consolidated figures shows no level offset on the real-time series (+14 MW on
+  average; monthly between -110 and +180 MW): its inputs are recent values of the same series, so the
+  difference of about 1 GW between the two measurements (plan section 2) does not carry over.
 - RTE's final day-ahead forecast is better, as expected from a professional operator with more inputs
-  and later updates. Its value can change during d-1: on the first live day (12 Dec) RTE's forecast as
-  recorded at our issue time (10:00 on d-1) was clearly less accurate than its final value. The live
-  period records both, so the comparison at equal information time can be made there.
+  and later updates.
+- Note added 15 Dec 2026: an earlier version of this note compared RTE's final forecast with the value
+  recorded at our issue time. That value does not look like RTE's published forecast (deviation 3), so
+  the comparison was removed.

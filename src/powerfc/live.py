@@ -6,7 +6,8 @@ Rules (docs/live.md):
   instead (fallback, recorded in the forecast file).
 - A forecast file is written once and never replaced.
 - Day d is scored on d+1 against RTE's real-time consumption, together with RTE's own day-ahead
-  forecast as recorded at our issue time and as finally published.
+  forecast as finally published (the value present at our issue time is stored but not used: see
+  docs/deviations.md, deviation 3).
 """
 from __future__ import annotations
 
