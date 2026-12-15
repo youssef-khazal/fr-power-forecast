@@ -4,3 +4,8 @@ pyarrow
 lightgbm>=4.5
 scikit-learn
 scipy
+matplotlib
+mlflow
+fastapi
+uvicorn
+pytest
